@@ -1,0 +1,100 @@
+/**
+ * Single source of truth for school information.
+ *
+ * RULE: only put VERIFIED facts here. Anything `null` / empty is simply not
+ * rendered (or shows a graceful empty state) – nothing is invented.
+ * To go live, fill in the fields marked TODO and the site updates everywhere.
+ */
+export const school = {
+  name: 'Groupe Scolaire Galilée – Vivaldi – Jean Mermoz',
+  short: 'Galilée · Vivaldi · Jean Mermoz',
+  // Wording taken from the school's existing website (vivaldi-galilee-jm.com)
+  tagline: 'Entre inspiration, savoir et créativité',
+  pillars: ['Art', 'Science', 'Transmission'],
+  website: 'https://vivaldi-galilee-jm.com/',
+  instagram: {
+    url: 'https://www.instagram.com/galileevivaldijm/',
+    handle: '@galileevivaldijm',
+    // Public profile figures read from the profile page on 5 Dec 2026
+    posts: 151,
+    followers: 2517,
+  },
+  // TODO: fill from official sources. While null, the UI hides them.
+  contact: {
+    address: null, // e.g. '12 rue …, 69000 Lyon'
+    phone: null, // e.g. '+33 4 00 00 00 00'
+    email: null, // enables the contact & pre-registration forms (mailto)
+    hours: null,
+  },
+}
+
+/**
+ * TODO: confirm with the school which cycles are really offered.
+ * Remove an entry here and its page, nav link and card disappear.
+ * Descriptions are deliberately generic (educational aims, no programme claims).
+ */
+export const cycles = [
+  {
+    slug: 'maternelle',
+    name: 'Maternelle',
+    ages: 'Les premiers pas',
+    short: 'Éveiller la curiosité, le langage et l’autonomie dans un cadre rassurant et bienveillant.',
+    intro: 'La maternelle est le premier chapitre de la scolarité : on y découvre le plaisir d’apprendre, la vie en groupe et la confiance en soi.',
+    points: ['Découverte du langage et des premiers apprentissages', 'Éveil artistique, musical et sensoriel', 'Autonomie et vie en collectivité', 'Dialogue régulier avec les familles'],
+  },
+  {
+    slug: 'primaire',
+    name: 'Primaire',
+    ages: 'Les fondamentaux',
+    short: 'Installer solidement la lecture, l’écriture et le calcul, tout en cultivant la curiosité de chacun.',
+    intro: 'L’école primaire pose les fondations : maîtrise des savoirs fondamentaux, goût de l’effort et ouverture sur le monde.',
+    points: ['Lecture, écriture et mathématiques', 'Découverte des sciences et des arts', 'Méthode de travail et prise de parole', 'Suivi attentif de chaque élève'],
+  },
+  {
+    slug: 'college',
+    name: 'Collège',
+    ages: 'Grandir et s’affirmer',
+    short: 'Consolider les acquis, développer l’esprit critique et accompagner la construction de la personnalité.',
+    intro: 'Le collège accompagne un âge charnière : approfondissement des disciplines, méthode, esprit critique et premières réflexions d’orientation.',
+    points: ['Approfondissement des disciplines', 'Méthodologie et autonomie de travail', 'Projets collectifs et ouverture culturelle', 'Accompagnement à l’orientation'],
+  },
+  {
+    slug: 'lycee',
+    name: 'Lycée',
+    ages: 'Préparer l’avenir',
+    short: 'Préparer les examens et construire un projet d’études ambitieux, avec exigence et accompagnement.',
+    intro: 'Le lycée prépare à la réussite aux examens et à la poursuite d’études, avec un accompagnement dans les choix qui comptent.',
+    points: ['Préparation aux examens', 'Accompagnement des choix d’orientation', 'Travail en autonomie et esprit de synthèse', 'Préparation à l’enseignement supérieur'],
+  },
+]
+
+/**
+ * TODO: real school news. Each item:
+ * { slug, title, date: '2026-09-01', category: 'Vie scolaire', excerpt, image: '/images/…', body: ['paragraph', …] }
+ * While empty, the UI shows an Instagram call-to-action instead of fake articles.
+ */
+export const news = []
+
+/** Authentic media currently available (from the school's website). */
+export const photos = {
+  classroom: { src: '/images/classroom.jpg', sm: '/images/classroom-sm.jpg', alt: 'Une salle de classe lumineuse où une enseignante présente à des élèves équipés d’ordinateurs', w: 1600, h: 896 },
+  teacher: { src: '/images/teacher.jpg', sm: '/images/teacher-sm.jpg', alt: 'Une enseignante accompagnant deux élèves penchées sur un livre', w: 683, h: 1024 },
+  music: { src: '/images/music.jpg', sm: '/images/music-sm.jpg', alt: 'Illustration d’un cours de piano : un enfant et sa professeure sourient devant la partition', w: 1200, h: 672 },
+  students: { src: '/images/students.jpg', sm: '/images/students-sm.jpg', alt: 'Des élèves travaillent ensemble autour d’une table, ordinateur et livres ouverts', w: 1200, h: 672 },
+  tablet: { src: '/images/tablet.jpg', sm: '/images/tablet-sm.jpg', alt: 'Une élève consulte une tablette dans une lumière douce', w: 1200, h: 672 },
+  collab: { src: '/images/collab.jpg', sm: '/images/collab-sm.jpg', alt: 'Des élèves en uniforme échangent autour d’une table de travail', w: 1264, h: 848 },
+  digital: { src: '/images/digital.jpg', sm: '/images/digital-sm.jpg', alt: 'Des élèves travaillent sur ordinateur et tablette pendant qu’un camarade présente une carte au tableau numérique', w: 1264, h: 848 },
+  arts: { src: '/images/arts.jpg', sm: '/images/arts-sm.jpg', alt: 'Un atelier de musique et de peinture : guitare, piano et chevalets', w: 1264, h: 848 },
+  campus: { src: '/images/campus.jpg', sm: '/images/campus-sm.jpg', alt: 'Des élèves en uniforme marchent avec une enseignante devant le bâtiment de l’école', w: 792, h: 990 },
+  lesson: { src: '/images/lesson.jpg', sm: '/images/lesson-sm.jpg', alt: 'Une élève lève la main pendant un cours, sous le regard de l’enseignante', w: 1264, h: 848 },
+}
+
+export const nav = [
+  { label: 'Accueil', to: '/' },
+  { label: 'Notre Établissement', to: '/etablissement' },
+  { label: 'Nos Cycles', to: '/cycles', children: true },
+  { label: 'Vie Scolaire', to: '/vie-scolaire' },
+  { label: 'Activités', to: '/activites' },
+  { label: 'Actualités', to: '/actualites' },
+  { label: 'Contact', to: '/contact' },
+]
