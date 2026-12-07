@@ -16,9 +16,9 @@ const names = [
   { icon: Spark, logo: logoJ, t: 'Jean Mermoz', d: 'L’aviateur pionnier : l’audace, la persévérance, le goût du dépassement.' },
 ]
 const values = [
-  { k: 'La création', n: 'Vivaldi', icon: Palette },
-  { k: 'La connaissance', n: 'Galilée', icon: Atom },
-  { k: 'L’audace', n: 'Jean Mermoz', icon: Spark },
+  { k: 'La création', n: 'Vivaldi' },
+  { k: 'La connaissance', n: 'Galilée' },
+  { k: 'L’audace', n: 'Jean Mermoz' },
 ]
 export default function About() {
   return (
@@ -26,27 +26,26 @@ export default function About() {
       <Seo title="Notre établissement" description="Découvrez le Groupe Scolaire Galilée – Vivaldi – Jean Mermoz : un lieu où se rencontrent art, science et transmission." />
       <PageHero title="Notre établissement" gold={['établissement']} lead={`${school.tagline}. Un lieu où se rencontrent art, science et transmission.`} crumbs={[]} />
       <section className="section ident">
-        <span className="ident__ghost" aria-hidden="true">3</span>
-        <div className="wrap ident__grid">
-          <div>
-            <Reveal><div className="eyebrow">Notre identité</div></Reveal>
-            <SplitText as="h2" inView className="h-lg" text="Trois noms, une même ambition." gold={['ambition.']} />
+        <div className="wrap">
+          <div className="ident__head">
+            <div>
+              <Reveal><div className="eyebrow">Notre identité</div></Reveal>
+              <SplitText as="h2" inView className="h-lg" text="Trois noms, une même ambition." gold={['ambition.']} />
+            </div>
             <Reveal delay={0.15} className="ident__lead">
               <p>Le Groupe Scolaire Galilée – Vivaldi – Jean Mermoz réunit trois références qui disent l’esprit de l’établissement : la création, la connaissance et l’audace.</p>
             </Reveal>
           </div>
-          <div>
-            <Stagger as="ul" className="ident__list" gap={0.14}>
-              {values.map((v, i) => (
-                <Item as="li" key={v.k} className="ident__row">
-                  <span className="ident__n" aria-hidden="true">0{i + 1}</span>
-                  <div><small>{v.k}</small><b>{v.n}</b></div>
-                  <span className="ident__ic" aria-hidden="true"><v.icon /></span>
-                </Item>
-              ))}
-            </Stagger>
-            <Reveal delay={0.2} className="ident__txt"><p>Notre projet est de faire se rencontrer art, science et transmission, pour offrir aux élèves un environnement où l’on apprend avec exigence, où l’on ose créer et où chacun peut révéler ses talents.</p></Reveal>
-          </div>
+          <Stagger as="ul" className="ident__list" gap={0.14}>
+            {values.map((v, i) => (
+              <Item as="li" key={v.k} className="ident__col">
+                <span className="ident__n" aria-hidden="true">0{i + 1}</span>
+                <b>{v.k}</b>
+                <small>{v.n}</small>
+              </Item>
+            ))}
+          </Stagger>
+          <Reveal delay={0.2} className="ident__txt"><p>Notre projet est de faire se rencontrer art, science et transmission, pour offrir aux élèves un environnement où l’on apprend avec exigence, où l’on ose créer et où chacun peut révéler ses talents.</p></Reveal>
         </div>
       </section>
       <section className="section section--cream">

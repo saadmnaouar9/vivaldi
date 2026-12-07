@@ -808,24 +808,20 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .logoc::after { display: none; } .logos .logoc { animation: none; } .logoc__img img, .logoc:hover .logoc__img img { transform: none; } .logoc:hover b { transform: none; letter-spacing: 0; } }
 
 /* Identity block */
-.ident { position: relative; overflow: hidden; }
-.ident__ghost { position: absolute; right: 4%; top: 50%; translate: 0 -50%; font-family: var(--serif); font-size: clamp(260px, 36vw, 520px); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--gold-soft); opacity: 0.35; pointer-events: none; user-select: none; }
-.ident__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
-.ident__lead { margin-top: 28px; padding-left: 22px; border-left: 2px solid var(--gold); }
-.ident__lead p { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.65; color: var(--ink-2, #3b4a5d); max-width: 46ch; }
-.ident__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.ident__row { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 20px; padding: 18px 22px; border-radius: 20px; background: #fff; border: 1px solid var(--line); transition: transform 0.55s var(--ease), border-color 0.4s, background 0.5s; }
-.ident__row:hover { transform: translateX(10px); border-color: var(--gold); background: var(--gold-wash); }
-.ident__n { font-family: var(--serif); font-size: 1.9rem; color: transparent; -webkit-text-stroke: 1px var(--gold); }
-.ident__row small { display: block; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-.ident__row b { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--navy); line-height: 1.15; }
-.ident__ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--gold-soft); transition: transform 0.6s var(--ease), background 0.4s, color 0.4s; }
-.ident__ic svg { width: 22px; height: 22px; }
-.ident__row:hover .ident__ic { transform: rotate(360deg); background: var(--gold); color: #fff; }
-.ident__txt { margin-top: 26px; }
+.ident { position: relative; }
+.ident__head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+.ident__lead p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; color: var(--ink-2, #3b4a5d); max-width: 46ch; }
+.ident__list { list-style: none; margin: clamp(44px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ident__col { position: relative; display: flex; flex-direction: column; gap: 6px; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); transition: background 0.5s var(--ease); }
+.ident__col + .ident__col { border-left: 1px solid var(--line); }
+.ident__col:first-child { padding-left: 0; }
+.ident__col:hover { background: var(--cream); }
+.ident__n { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em; margin-bottom: clamp(24px, 4vw, 56px); }
+.ident__col b { font-family: var(--serif); font-weight: 450; font-size: clamp(1.8rem, 2.9vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
+.ident__col small { font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 10px; }
+.ident__txt { margin-top: clamp(28px, 4vw, 44px); max-width: 62ch; }
 .ident__txt p { color: var(--ink-2, #3b4a5d); line-height: 1.7; }
-@media (max-width: 900px) { .ident__grid { grid-template-columns: 1fr; } .ident__ghost { right: -6%; top: 22%; } .ident__row:hover { transform: none; } .ident__row { grid-template-columns: 40px 1fr 46px; gap: 14px; padding: 14px 16px; } .ident__ic { width: 46px; height: 46px; } }
-@media (prefers-reduced-motion: reduce) { .ident__row:hover, .ident__row:hover .ident__ic { transform: none; } }
+@media (max-width: 900px) { .ident__head { grid-template-columns: 1fr; align-items: start; } .ident__list { grid-template-columns: 1fr; } .ident__col + .ident__col { border-left: 0; border-top: 1px solid var(--line); } .ident__col { padding-left: 0; padding-right: 0; } .ident__n { margin-bottom: 14px; } }
 
 /* Poster card with a logo instead of a photo */
 .pcard--logo { background: #fff; border: 1px solid var(--line); }
