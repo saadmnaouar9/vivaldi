@@ -554,39 +554,35 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .cta2__ig svg { width: 18px; height: 18px; color: var(--gold-soft); }
 
 /* News feed (empty state) */
-.nfeed { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(24px, 4vw, 56px); align-items: stretch; }
-.nfeed__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); background: var(--navy); color: #fff; overflow: hidden; isolation: isolate; }
-.nfeed__card::after { content: ''; position: absolute; right: -90px; top: -90px; width: 320px; height: 320px; border-radius: 50%; border: 1.5px solid rgba(184, 145, 48, 0.4); box-shadow: 0 0 0 40px rgba(184, 145, 48, 0.06); z-index: -1; transition: transform 1.2s var(--ease); }
-.nfeed__badge { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--gold); color: #fff; margin-bottom: 18px; }
-.nfeed__badge svg { width: 26px; height: 26px; }
-.nfeed__handle { color: var(--gold-soft); font-weight: 600; letter-spacing: 0.04em; font-size: 14.5px; }
-.nfeed__card h3 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); max-width: 14ch; }
-.nfeed__stats { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: #b9c7d8; font-size: 14.5px; margin: 6px 0 18px; }
-.nfeed__stats b { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: #fff; letter-spacing: -0.02em; }
-.nfeed__stats i { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.25); margin: 0 10px; align-self: center; }
-.nfeed__card .btn { margin-top: auto; pointer-events: none; }
-.nfeed__card:hover .btn { background: #a07f27; border-color: #a07f27; }
-.nfeed__card:hover .btn svg { transform: translateX(4px); }
-.nfeed__list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); align-content: center; }
-.nfeed__list a { display: grid; grid-template-columns: 56px 1fr 22px; gap: 20px; align-items: center; padding: 22px 8px; border-bottom: 1px solid var(--line); transition: padding 0.5s var(--ease), background 0.4s; }
-.nfeed__list a:hover { background: var(--cream); padding-left: 22px; }
-.nfeed__ic { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--navy); transition: all 0.5s var(--ease); }
-.nfeed__ic svg { width: 22px; height: 22px; }
-.nfeed__list a:hover .nfeed__ic { background: var(--navy); color: var(--gold-soft); border-color: var(--navy); }
-.nfeed__tx b { display: block; font-family: var(--serif); font-weight: 480; font-size: 1.4rem; color: var(--navy); }
-.nfeed__tx em { font-style: normal; color: var(--muted); font-size: 15px; }
-.nfeed__list a > svg { width: 20px; height: 20px; color: var(--gold); transition: transform 0.4s var(--ease); }
-.nfeed__list a:hover > svg { transform: translateX(5px); }
-@media (max-width: 900px) { .nfeed { grid-template-columns: 1fr; } .nfeed__card h3 { max-width: none; } }
+/* Instagram news feed: editorial index + slim profile bar */
+.nfeed { display: grid; gap: clamp(28px, 4vw, 48px); }
+.nfeed__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 40px); }
+.nfeed__item { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; padding-top: 26px; border-top: 1.5px solid var(--line); }
+.nfeed__item::before { content: ''; position: absolute; left: 0; top: -1.5px; height: 1.5px; width: 0; background: var(--gold); transition: width 0.8s var(--ease); }
+.nfeed__item:hover::before { width: 100%; }
+.nfeed__n { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: #d8cfb7; margin-bottom: 14px; transition: color 0.5s; }
+.nfeed__item:hover .nfeed__n { color: var(--gold); }
+.nfeed__item b { font-family: var(--serif); font-weight: 480; font-size: 1.45rem; line-height: 1.2; color: var(--navy); }
+.nfeed__item em { font-style: normal; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.nfeed__item > svg { width: 20px; height: 20px; margin-top: auto; padding-top: 6px; box-sizing: content-box; color: var(--gold); transition: transform 0.4s var(--ease); }
+.nfeed__item:hover > svg { transform: translateX(6px); }
+.nfeed__bar { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nfeed__who { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--navy); letter-spacing: 0.02em; }
+.nfeed__who svg { width: 22px; height: 22px; color: var(--gold); }
+.nfeed__stats { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 14.5px; margin-right: auto; }
+.nfeed__stats b { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; color: var(--navy); letter-spacing: -0.02em; }
+.nfeed__stats i { width: 1px; height: 20px; background: var(--line); margin: 0 10px; align-self: center; }
+@media (max-width: 900px) { .nfeed__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .nfeed__grid { grid-template-columns: 1fr; } .nfeed__bar .btn { width: 100%; justify-content: space-between; } }
 .split { padding-top: 0.16em; margin-top: -0.16em; }
 
 /* Card animation system */
-.tile, .counter, .ncard, .cside, .nfeed__card { position: relative; transform-style: preserve-3d; will-change: transform; }
-.tile::before, .counter::before, .ncard::before, .cside::before, .nfeed__card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.5s var(--ease); background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 145, 48, 0.16), transparent 62%); }
-.counter::before, .nfeed__card::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 62%); }
+.tile, .counter, .ncard, .cside { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tile::before, .counter::before, .ncard::before, .cside::before::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.5s var(--ease); background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 145, 48, 0.16), transparent 62%); }
+.counter::before::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 62%); }
 .fx-on::before { opacity: 1; }
 .fx-on { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) !important; box-shadow: 0 24px 50px -22px rgba(15, 34, 54, 0.45); transition: transform 0.18s ease-out, box-shadow 0.4s !important; }
-.tile, .counter, .ncard, .cside, .nfeed__card { transition: transform 0.7s var(--ease), box-shadow 0.5s var(--ease); }
+.tile, .counter, .ncard, .cside { transition: transform 0.7s var(--ease), box-shadow 0.5s var(--ease); }
 .tile:hover .why__ic { transform: translateY(-4px) rotate(-6deg); }
 .tile .why__ic, .cside svg { transition: transform 0.6s var(--ease); }
 .cside:hover svg { transform: scale(1.15) rotate(-6deg); }
