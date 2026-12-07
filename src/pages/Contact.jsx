@@ -44,11 +44,11 @@ export default function Contact() {
             const El = c.href ? 'a' : 'div'
             const props = c.href ? { href: c.href, ...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}) } : {}
             return (
-              <Item key={c.t}>
+              <Item key={c.t} className="ctc__cell">
                 <El className="ctc__card" {...props}>
-                  <c.icon />
-                  <b>{c.t}</b>
-                  <span>{c.v}</span>
+                  <c.icon className="ctc__ic" />
+                  <span className="ctc__tx"><small>{c.t}</small><b>{c.v}</b></span>
+                  {c.href && <Arrow className="ctc__go" />}
                 </El>
               </Item>
             )
