@@ -89,6 +89,7 @@ export const photos = {
   collabSlide: { src: '/images/collab-slide.jpg', sm: '/images/collab-slide-sm.jpg', alt: 'Des élèves travaillent ensemble autour d’une grande table, accompagnés par leur enseignante', w: 1672, h: 941 },
   lessonSlide: { src: '/images/lesson-slide.jpg', sm: '/images/lesson-slide-sm.jpg', alt: 'Une enseignante présente un cours devant un écran interactif pendant que des élèves lèvent la main', w: 1672, h: 941 },
   digitalSlide: { src: '/images/digital-slide.jpg', sm: '/images/digital-slide-sm.jpg', alt: 'Un enseignant accompagne deux élèves devant un ordinateur portable, pendant que d’autres travaillent sur tablette', w: 1672, h: 941 },
+  campusNew: { src: '/images/campus-new.jpg', sm: '/images/campus-new-sm.jpg', alt: 'Des élèves et une enseignante marchent vers l’entrée lumineuse du bâtiment de l’école', w: 1672, h: 941 },
   campus: { src: '/images/campus.jpg', sm: '/images/campus-sm.jpg', alt: 'Des élèves en uniforme marchent avec une enseignante devant le bâtiment de l’école', w: 792, h: 990 },
   lesson: { src: '/images/lesson.jpg', sm: '/images/lesson-sm.jpg', alt: 'Une élève lève la main pendant un cours, sous le regard de l’enseignante', w: 1264, h: 848 },
 }

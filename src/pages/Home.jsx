@@ -65,7 +65,7 @@ function Intro() {
       <div className="wrap intro">
         <Reveal className="intro__media">
           <div className="intro__dots" />
-          <Photo photo={photos.campus} sizes="(max-width: 900px) 90vw, 480px" style={{ aspectRatio: '4/5' }} imgStyle={{ objectPosition: '50% 50%' }} />
+          <Photo photo={photos.campusNew} sizes="(max-width: 900px) 90vw, 480px" style={{ aspectRatio: '4/5' }} imgStyle={{ objectPosition: '78% 50%' }} />
           <motion.div className="intro__badge" initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.9, ease }}>
             <span><i>Notre projet</i>Art, science &amp; transmission</span>
           </motion.div>
