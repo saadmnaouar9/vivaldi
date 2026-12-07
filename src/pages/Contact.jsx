@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { school, photos } from '../data/school'
 import ContactForm from '../components/ContactForm'
 import { Reveal, SplitText, Photo, ease } from '../components/Motion'
-import { Pin, Arrow, Rings, Book } from '../components/Icons'
+import { Pin, Arrow, Rings } from '../components/Icons'
 import Seo from '../components/Seo'
 
 export default function Contact() {
@@ -66,13 +66,18 @@ export default function Contact() {
       <section className="cvis section">
         <div className="wrap">
           <Reveal className="cvis__box">
-            <img className="cvis__bg" src={photos.classroom.src} alt="" loading="lazy" decoding="async" />
-            <Book className="cvis__ic" />
             <div className="cvis__tx">
-              <h2 className="h-md">Et si nous nous rencontrions ?</h2>
+              <span className="cvis__eyebrow">Visite de l’établissement</span>
+              <h2 className="cvis__h">Et si nous nous <em>rencontrions</em> ?</h2>
               <p>Découvrez notre établissement, échangez avec notre équipe et imaginez le parcours de votre enfant avec nous.</p>
+              <div className="cvis__act">
+                <a className="btn btn--gold" href="#formulaire">Organiser une visite <Arrow /></a>
+                <Link className="cvis__link" to="/cycles">Voir les cycles</Link>
+              </div>
             </div>
-            <a className="btn btn--gold" href="#formulaire">Organiser une visite <Arrow /></a>
+            <div className="cvis__ph">
+              <img src={photos.classroom.src} alt="" loading="lazy" decoding="async" />
+            </div>
           </Reveal>
         </div>
       </section>
