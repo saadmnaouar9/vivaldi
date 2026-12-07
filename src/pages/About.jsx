@@ -22,6 +22,13 @@ const values = [
   { k: 'La connaissance', n: 'Galilée' },
   { k: 'L’audace', n: 'Jean Mermoz' },
 ]
+const approach = [
+  { t: 'Son rythme', d: 'Chaque élève progresse à sa mesure.' },
+  { t: 'Bienveillance', d: 'Un climat serein pour apprendre.' },
+  { t: 'Entraide', d: 'La collaboration au quotidien.' },
+  { t: 'Numérique', d: 'Des outils adaptés à la classe.' },
+]
+
 export default function About() {
   const [act, setAct] = useState(0)
   return (
@@ -64,17 +71,28 @@ export default function About() {
           </Stagger>
         </div>
       </section>
-      <section className="section">
-        <div className="wrap cols" style={{ alignItems: 'center' }}>
-          <Photo photo={photos.classroom} sizes="(max-width: 900px) 100vw, 600px" style={{ aspectRatio: '4/3' }} />
-          <div>
-            <Reveal><div className="eyebrow">Notre approche</div></Reveal>
-            <SplitText as="h2" inView className="h-lg" text="Apprendre avec méthode, grandir avec confiance." gold={['confiance.']} />
-            <Reveal delay={0.1} className="prose" style={{ marginTop: 24 }}>
-              <p>Chaque élève est accompagné pour progresser à son rythme, dans un climat bienveillant. La collaboration, l’entraide et l’usage d’outils numériques adaptés enrichissent le quotidien de la classe.</p>
-            </Reveal>
-            <Reveal delay={0.2} style={{ marginTop: 28 }}><Link to="/cycles" className="btn">Découvrir nos cycles <Arrow /></Link></Reveal>
+      <section className="section appr">
+        <div className="wrap">
+          <div className="appr__head">
+            <div>
+              <Reveal><div className="eyebrow">Notre approche</div></Reveal>
+              <SplitText as="h2" inView className="h-lg" text="Apprendre avec méthode, grandir avec confiance." gold={['confiance.']} />
+            </div>
+            <div className="appr__side">
+              <Reveal delay={0.1}><p>Chaque élève est accompagné pour progresser à son rythme, dans un climat bienveillant. La collaboration, l’entraide et l’usage d’outils numériques adaptés enrichissent le quotidien de la classe.</p></Reveal>
+              <Reveal delay={0.2}><Link to="/cycles" className="btn">Découvrir nos cycles <Arrow /></Link></Reveal>
+            </div>
           </div>
+          <Photo className="appr__ph" photo={photos.classroom} sizes="(max-width: 1240px) 100vw, 1240px" imgStyle={{ objectPosition: '50% 40%' }} />
+          <Stagger as="ul" className="appr__list">
+            {approach.map((x, i) => (
+              <Item as="li" key={x.t} className="appr__it">
+                <span className="appr__n">0{i + 1}</span>
+                <strong>{x.t}</strong>
+                <span>{x.d}</span>
+              </Item>
+            ))}
+          </Stagger>
         </div>
       </section>
       <CtaBand />
