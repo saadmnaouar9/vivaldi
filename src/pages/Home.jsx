@@ -10,10 +10,10 @@ import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
 
 const slides = [
-  { photo: photos.lesson, label: 'En classe', pos: '50% 45%' },
-  { photo: photos.collab, label: 'Travailler ensemble', pos: '50% 45%' },
-  { photo: photos.arts, label: 'Musique & arts', pos: '50% 50%' },
-  { photo: photos.digital, label: 'Outils numériques', pos: '50% 45%' },
+  { photo: photos.lessonSlide, label: 'En classe', pos: '50% 45%' },
+  { photo: photos.collabSlide, label: 'Travailler ensemble', pos: '50% 45%' },
+  { photo: photos.artsSlide, label: 'Musique & arts', pos: '50% 50%' },
+  { photo: photos.digitalSlide, label: 'Outils numériques', pos: '50% 45%' },
 ]
 function Hero() {
   const reduce = useReducedMotion()

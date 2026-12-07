@@ -85,6 +85,10 @@ export const photos = {
   collab: { src: '/images/collab.jpg', sm: '/images/collab-sm.jpg', alt: 'Des élèves en uniforme échangent autour d’une table de travail', w: 1264, h: 848 },
   digital: { src: '/images/digital.jpg', sm: '/images/digital-sm.jpg', alt: 'Des élèves travaillent sur ordinateur et tablette pendant qu’un camarade présente une carte au tableau numérique', w: 1264, h: 848 },
   arts: { src: '/images/arts.jpg', sm: '/images/arts-sm.jpg', alt: 'Un atelier de musique et de peinture : guitare, piano et chevalets', w: 1264, h: 848 },
+  artsSlide: { src: '/images/arts-slide.jpg', sm: '/images/arts-slide-sm.jpg', alt: 'Des élèves en atelier musique et arts : percussions, peinture sur chevalet et piano, avec leur enseignante', w: 1672, h: 941 },
+  collabSlide: { src: '/images/collab-slide.jpg', sm: '/images/collab-slide-sm.jpg', alt: 'Des élèves travaillent ensemble autour d’une grande table, accompagnés par leur enseignante', w: 1672, h: 941 },
+  lessonSlide: { src: '/images/lesson-slide.jpg', sm: '/images/lesson-slide-sm.jpg', alt: 'Une enseignante présente un cours devant un écran interactif pendant que des élèves lèvent la main', w: 1672, h: 941 },
+  digitalSlide: { src: '/images/digital-slide.jpg', sm: '/images/digital-slide-sm.jpg', alt: 'Un enseignant accompagne deux élèves devant un ordinateur portable, pendant que d’autres travaillent sur tablette', w: 1672, h: 941 },
   campus: { src: '/images/campus.jpg', sm: '/images/campus-sm.jpg', alt: 'Des élèves en uniforme marchent avec une enseignante devant le bâtiment de l’école', w: 792, h: 990 },
   lesson: { src: '/images/lesson.jpg', sm: '/images/lesson-sm.jpg', alt: 'Une élève lève la main pendant un cours, sous le regard de l’enseignante', w: 1264, h: 848 },
 }
