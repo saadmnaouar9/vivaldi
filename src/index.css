@@ -486,11 +486,12 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 /* Life showcase */
 .show { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: clamp(24px, 4vw, 56px); align-items: stretch; }
 .show__tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.show__tab { display: grid; grid-template-columns: 44px 1fr 22px; gap: 14px; align-items: center; text-align: left; padding: 24px 6px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--muted); transition: color 0.4s, padding 0.5s var(--ease); position: relative; }
+.show__tab { display: grid; grid-template-columns: 76px 1fr 22px; gap: 14px; align-items: center; text-align: left; padding: 24px 6px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--muted); transition: color 0.4s, padding 0.5s var(--ease); position: relative; }
 .show__tab::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--gold); transition: width 0.7s var(--ease); }
 .show__tab.is-on { color: var(--navy); padding-left: 16px; }
 .show__tab.is-on::after { width: 100%; }
-.show__n { font-family: var(--serif); color: var(--gold); font-size: 1.05rem; }
+.show__n { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: #cfc6ae; transition: color 0.4s; }
+.show__tab.is-on .show__n { color: var(--gold); }
 .show__tx b { display: block; font-family: var(--serif); font-weight: 480; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em; }
 .show__tx em { display: block; font-style: normal; font-size: 14.5px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease), opacity 0.5s, margin 0.5s; }
 .show__tab.is-on .show__tx em { max-height: 70px; opacity: 1; margin-top: 6px; }
@@ -507,7 +508,8 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 @media (max-width: 900px) {
   .show { grid-template-columns: 1fr; }
   .show__panel { min-height: 320px; order: -1; }
-  .show__tab { padding: 18px 4px; }
+  .show__tab { padding: 18px 4px; grid-template-columns: 56px 1fr 22px; }
+  .show__n { font-size: 2rem; }
   .show__tx b { font-size: 1.3rem; }
 }
 

@@ -92,6 +92,9 @@ export const photos = {
   campusNew: { src: '/images/campus-new.jpg', sm: '/images/campus-new-sm.jpg', alt: 'Des élèves et une enseignante marchent vers l’entrée lumineuse du bâtiment de l’école', w: 1672, h: 941 },
   events: { src: '/images/events.jpg', sm: '/images/events-sm.jpg', alt: 'Des élèves et une enseignante en fête à l’école : jeux d’adresse, ballons et stands colorés', w: 1672, h: 941 },
   sport: { src: '/images/sport.jpg', sm: '/images/sport-sm.jpg', alt: 'Des élèves jouent au football sur un terrain, encouragés par leur professeur de sport', w: 1672, h: 941 },
+  digitalLife: { src: '/images/digital-life.jpg', sm: '/images/digital-life-sm.jpg', alt: 'Des élèves programment sur ordinateur et tablette dans une classe équipée, avec un petit robot sur la table', w: 1671, h: 941 },
+  artsLife: { src: '/images/arts-life.jpg', sm: '/images/arts-life-sm.jpg', alt: 'Un atelier de musique et de peinture : piano, tambourin, guitare et chevalet, avec leur enseignante', w: 1672, h: 941 },
+  collabLife: { src: '/images/collab-life.jpg', sm: '/images/collab-life-sm.jpg', alt: 'Des élèves construisent ensemble des maquettes en carton autour d’une grande table, guidés par leur enseignante', w: 1672, h: 941 },
   campus: { src: '/images/campus.jpg', sm: '/images/campus-sm.jpg', alt: 'Des élèves en uniforme marchent avec une enseignante devant le bâtiment de l’école', w: 792, h: 990 },
   lesson: { src: '/images/lesson.jpg', sm: '/images/lesson-sm.jpg', alt: 'Une élève lève la main pendant un cours, sous le regard de l’enseignante', w: 1264, h: 848 },
 }

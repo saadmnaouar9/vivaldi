@@ -153,11 +153,11 @@ function Why() {
 }
 
 const lifeItems = [
-  { t: 'Travailler ensemble', d: 'Projets, échanges et entraide au cœur de la classe.', img: photos.collab },
-  { t: 'Musique & arts', d: 'L’inspiration créative, de Vivaldi à aujourd’hui.', img: photos.arts },
-  { t: 'Outils numériques', d: 'Apprendre avec des supports modernes.', img: photos.digital },
+  { t: 'Travailler ensemble', d: 'Projets, échanges et entraide au cœur de la classe.', img: photos.collabLife },
+  { t: 'Musique & arts', d: 'L’inspiration créative, de Vivaldi à aujourd’hui.', img: photos.artsLife },
+  { t: 'Outils numériques', d: 'Apprendre avec des supports modernes.', img: photos.digitalLife },
   { t: 'Sport & bien-être', d: 'Bouger, coopérer et se dépasser dans un esprit d’équipe.', icon: Ball, img: photos.sport },
-  { t: 'Fêtes, sorties & célébrations', d: 'Retrouvez les moments forts de l’année sur notre Instagram.', icon: Spark, img: photos.events, link: true },
+  { t: 'Fêtes, sorties & célébrations', d: 'Retrouvez les moments forts de l’année sur notre Instagram.', icon: Spark, img: photos.events },
 ]
 function Life() {
   const [a, setA] = useState(0)
@@ -186,7 +186,6 @@ function Life() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div key={a} className={`show__slide ${cur.img ? '' : 'is-plain'} ${a === 4 ? 'alt' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease }}>
                 {cur.img ? <img src={cur.img.src} alt={cur.img.alt} loading="lazy" decoding="async" /> : <><Rings className="show__art" />{cur.icon && <cur.icon className="show__ic" />}</>}
-                {cur.link && <a className="btn btn--gold show__cta" href={school.instagram.url} target="_blank" rel="noopener noreferrer"><Instagram style={{ width: 18, height: 18 }} /> Voir sur Instagram</a>}
               </motion.div>
             </AnimatePresence>
           </div>
