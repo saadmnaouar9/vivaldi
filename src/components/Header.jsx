@@ -56,7 +56,15 @@ export default function Header() {
                 </NavLink>
                 {n.children && (
                   <div className="dd">
-                    {cycles.map((c) => (<Link key={c.slug} to={`/cycles/${c.slug}`}>{c.name}<small>{c.ages}</small></Link>))}
+                    <span className="dd__label">Nos cycles</span>
+                    {cycles.map((c, i) => (
+                      <Link key={c.slug} to={`/cycles/${c.slug}`} className="dd__row" style={{ '--i': i }}>
+                        <span className="dd__n">0{i + 1}</span>
+                        <span className="dd__t"><b>{c.name}</b><small>{c.ages}</small></span>
+                        <Arrow />
+                      </Link>
+                    ))}
+                    <Link to="/cycles" className="dd__all" style={{ '--i': cycles.length }}>Voir tous les cycles <Arrow /></Link>
                   </div>
                 )}
               </div>
