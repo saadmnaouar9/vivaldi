@@ -883,3 +883,31 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 @media (max-width: 900px) { .impact::before { background: rgba(14, 35, 56, 0.86); } }
 .impact::before { background: linear-gradient(90deg, rgba(14, 35, 56, 0.95) 0%, rgba(14, 35, 56, 0.86) 50%, rgba(14, 35, 56, 0.84) 100%); }
 .impact .counter { background: rgba(14, 35, 56, 0.55); backdrop-filter: blur(6px); }
+
+/* Contact page */
+.cpage__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+.cpage__ways { position: sticky; top: calc(var(--header-h) + 32px); }
+.cways { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.cways li { border-bottom: 1px solid var(--line); }
+.cways__row { position: relative; isolation: isolate; display: grid; grid-template-columns: 28px 1fr 22px; align-items: center; gap: 18px; padding: 24px 6px; transition: padding 0.6s var(--ease); }
+.cways__row::before { content: ''; position: absolute; inset: 0; background: var(--cream); z-index: -1; transform: scaleX(0); transform-origin: left center; transition: transform 0.6s var(--ease); }
+.cways__row:hover { padding-left: 18px; }
+.cways__row:hover::before { transform: none; }
+.cways__ic svg { width: 24px; height: 24px; color: var(--gold); }
+.cways__tx small { display: block; font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.cways__tx b { font-family: var(--serif); font-weight: 450; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; color: var(--navy); overflow-wrap: anywhere; }
+.cways__row > svg { width: 20px; height: 20px; color: var(--gold); transition: transform 0.5s var(--ease); }
+.cways__row:hover > svg { transform: translate(4px, -4px) rotate(-45deg); }
+.cpage__form .h-md { margin: 6px 0 clamp(24px, 3vw, 36px); }
+.cpage .form { gap: 26px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cpage .form__row { gap: clamp(20px, 3vw, 36px); }
+.cpage .field { position: relative; gap: 4px; }
+.cpage .field label { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; transition: color 0.3s; }
+.cpage .field:focus-within label { color: var(--gold); }
+.cpage .field input, .cpage .field textarea { padding: 10px 0 14px; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.cpage .field input:focus, .cpage .field textarea:focus { background: transparent; box-shadow: none; }
+.cpage .field::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; transition: transform 0.7s var(--ease); pointer-events: none; }
+.cpage .field:focus-within::after { transform: scaleX(1); }
+.cpage .field .err { padding-top: 6px; }
+.cpage .field textarea { min-height: 120px; }
+@media (max-width: 900px) { .cpage__grid { grid-template-columns: 1fr; } .cpage__ways { position: static; } }
