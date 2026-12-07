@@ -156,7 +156,7 @@ const lifeItems = [
   { t: 'Travailler ensemble', d: 'Projets, échanges et entraide au cœur de la classe.', img: photos.collab },
   { t: 'Musique & arts', d: 'L’inspiration créative, de Vivaldi à aujourd’hui.', img: photos.arts },
   { t: 'Outils numériques', d: 'Apprendre avec des supports modernes.', img: photos.digital },
-  { t: 'Sport & bien-être', d: 'Bouger, coopérer et se dépasser dans un esprit d’équipe.', icon: Ball },
+  { t: 'Sport & bien-être', d: 'Bouger, coopérer et se dépasser dans un esprit d’équipe.', icon: Ball, img: photos.sport },
   { t: 'Fêtes, sorties & célébrations', d: 'Retrouvez les moments forts de l’année sur notre Instagram.', icon: Spark, img: photos.events, link: true },
 ]
 function Life() {
