@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { school, photos } from '../data/school'
 import PageHero from '../components/PageHero'
-import { Reveal, Stagger, Item, SplitText, Photo } from '../components/Motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Reveal, Stagger, Item, SplitText, Photo, ease } from '../components/Motion'
 import { Palette, Atom, Spark, Arrow } from '../components/Icons'
 import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
@@ -21,6 +23,7 @@ const values = [
   { k: 'L’audace', n: 'Jean Mermoz' },
 ]
 export default function About() {
+  const [act, setAct] = useState(0)
   return (
     <>
       <Seo title="Notre établissement" description="Découvrez le Groupe Scolaire Galilée – Vivaldi – Jean Mermoz : un lieu où se rencontrent art, science et transmission." />
@@ -36,15 +39,21 @@ export default function About() {
               <p>Le Groupe Scolaire Galilée – Vivaldi – Jean Mermoz réunit trois références qui disent l’esprit de l’établissement : la création, la connaissance et l’audace.</p>
             </Reveal>
           </div>
-          <Stagger as="ul" className="ident__list" gap={0.14}>
+          <motion.ul className="ident__list" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -15% 0px' }}>
             {values.map((v, i) => (
-              <Item as="li" key={v.k} className="ident__col">
-                <span className="ident__n" aria-hidden="true">0{i + 1}</span>
-                <b>{v.k}</b>
-                <small>{v.n}</small>
-              </Item>
+              <li key={v.k} className={`ident__row ${act === i ? 'is-on' : ''}`} tabIndex={0} onMouseEnter={() => setAct(i)} onFocus={() => setAct(i)} onClick={() => setAct(i)}>
+                <motion.span className="ident__rule" aria-hidden="true" variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.2, delay: i * 0.18, ease } } }} />
+                <span className="ident__bar" aria-hidden="true" />
+                <div className="ident__line">
+                  <span className="ident__n" aria-hidden="true">0{i + 1}</span>
+                  <span className="ident__nm"><motion.b variants={{ hidden: { y: '112%' }, show: { y: 0, transition: { duration: 1.1, delay: 0.25 + i * 0.18, ease } } }}>{v.n}</motion.b></span>
+                  <motion.small variants={{ hidden: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0, transition: { duration: 1, delay: 0.7 + i * 0.18, ease } } }}>{v.k}</motion.small>
+                </div>
+                <div className="ident__more"><p>{names[i].d}</p></div>
+              </li>
             ))}
-          </Stagger>
+            <motion.span className="ident__rule ident__rule--end" aria-hidden="true" variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.2, delay: 0.6, ease } } }} />
+          </motion.ul>
           <Reveal delay={0.2} className="ident__txt"><p>Notre projet est de faire se rencontrer art, science et transmission, pour offrir aux élèves un environnement où l’on apprend avec exigence, où l’on ose créer et où chacun peut révéler ses talents.</p></Reveal>
         </div>
       </section>

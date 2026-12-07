@@ -811,17 +811,27 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .ident { position: relative; }
 .ident__head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
 .ident__lead p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; color: var(--ink-2, #3b4a5d); max-width: 46ch; }
-.ident__list { list-style: none; margin: clamp(44px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ident__col { position: relative; display: flex; flex-direction: column; gap: 6px; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); transition: background 0.5s var(--ease); }
-.ident__col + .ident__col { border-left: 1px solid var(--line); }
-.ident__col:first-child { padding-left: 0; }
-.ident__col:hover { background: var(--cream); }
-.ident__n { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em; margin-bottom: clamp(24px, 4vw, 56px); }
-.ident__col b { font-family: var(--serif); font-weight: 450; font-size: clamp(1.8rem, 2.9vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
-.ident__col small { font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 10px; }
+.ident__list { position: relative; list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+.ident__row { position: relative; padding: clamp(18px, 2.4vw, 30px) 0; cursor: default; outline: none; }
+.ident__rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); transform-origin: left center; }
+.ident__rule--end { top: auto; bottom: 0; }
+.ident__bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; transition: transform 0.9s var(--ease); }
+.ident__row.is-on .ident__bar { transform: scaleX(1); }
+.ident__line { display: grid; grid-template-columns: clamp(48px, 7vw, 110px) 1fr auto; align-items: baseline; gap: 16px; }
+.ident__n { font-family: var(--serif); font-size: 1.05rem; color: var(--gold); letter-spacing: 0.04em; transition: transform 0.7s var(--ease); }
+.ident__row.is-on .ident__n { transform: translateX(8px); }
+.ident__nm { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.ident__nm b { display: block; font-family: var(--serif); font-weight: 420; font-size: clamp(2.8rem, 8.5vw, 7.2rem); line-height: 1.02; letter-spacing: -0.035em; color: #e2dac4; transition: color 0.7s var(--ease), transform 0.9s var(--ease); }
+.ident__row.is-on .ident__nm b { color: var(--navy); transform: translateX(14px); }
+.ident__line small { font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: right; transition: color 0.5s; }
+.ident__row.is-on .ident__line small { color: var(--gold); }
+.ident__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s var(--ease); }
+.ident__row.is-on .ident__more { grid-template-rows: 1fr; }
+.ident__more p { overflow: hidden; min-height: 0; margin: 0; padding-left: calc(clamp(48px, 7vw, 110px) + 16px + 14px); max-width: 64ch; color: var(--muted); line-height: 1.6; opacity: 0; transform: translateY(10px); transition: opacity 0.7s 0.15s, transform 0.8s 0.1s var(--ease); }
+.ident__row.is-on .ident__more p { opacity: 1; transform: none; padding-top: 10px; }
 .ident__txt { margin-top: clamp(28px, 4vw, 44px); max-width: 62ch; }
 .ident__txt p { color: var(--ink-2, #3b4a5d); line-height: 1.7; }
-@media (max-width: 900px) { .ident__head { grid-template-columns: 1fr; align-items: start; } .ident__list { grid-template-columns: 1fr; } .ident__col + .ident__col { border-left: 0; border-top: 1px solid var(--line); } .ident__col { padding-left: 0; padding-right: 0; } .ident__n { margin-bottom: 14px; } }
+@media (max-width: 900px) { .ident__head { grid-template-columns: 1fr; align-items: start; } .ident__line { grid-template-columns: 36px 1fr; } .ident__line small { grid-column: 2; text-align: left; } .ident__more p { padding-left: 52px; } .ident__nm b { font-size: clamp(2.6rem, 14vw, 4rem); } }
 
 /* Poster card with a logo instead of a photo */
 .pcard--logo { background: #fff; border: 1px solid var(--line); }
