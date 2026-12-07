@@ -54,7 +54,7 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .btn { --bg: var(--navy); --fg: #fff; --bd: var(--navy); --hbg: var(--gold); --hfg: #fff; --hbd: var(--gold); --chip: rgba(255, 255, 255, 0.16); --chipfg: #fff; --hchip: #fff; --hchipfg: var(--navy);
   position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 16px; padding: 15px 28px; border-radius: 999px; font-weight: 550; font-size: 15px; letter-spacing: 0.01em; background: var(--bg); color: var(--fg); border: 1.5px solid var(--bd); white-space: nowrap; transition: color 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
 .btn::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--hbg); border-radius: inherit; transform: translateY(102%); transition: transform 0.55s var(--ease); }
-.btn:hover { color: var(--hfg); border-color: var(--hbd); transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(15, 34, 54, 0.45); }
+.btn:hover { color: var(--hfg); border-color: var(--hbd); transform: translateY(-2px); }
 .btn:hover::before { transform: none; }
 .btn:active { transform: translateY(0); }
 .btn:has(> svg) { padding: 6px 6px 6px 28px; }
