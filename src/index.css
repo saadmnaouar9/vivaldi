@@ -400,12 +400,17 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .shero__cap b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: #fff; }
 .shero__cap span { margin-left: 10px; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, 0.3); }
 .shero__btns { display: flex; align-items: center; gap: 10px; }
-.shero__btns > button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); color: #fff; display: grid; place-items: center; transition: background 0.3s, color 0.3s; }
-.shero__btns > button:hover { background: #fff; color: var(--navy); }
-.shero__btns svg { width: 18px; height: 18px; }
-.shero__dots { display: flex; gap: 8px; margin-right: 12px; }
-.shero__dots button { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; background: rgba(255, 255, 255, 0.4); transition: width 0.5s var(--ease), background 0.3s; }
-.shero__dots button.on { width: 34px; background: var(--gold-soft); }
+.shero__btns > button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: rgba(255, 255, 255, 0.78); display: grid; place-items: center; transition: background 0.3s, color 0.3s; }
+.shero__btns > button:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.shero__btns svg { width: 20px; height: 20px; }
+.shero__dots { display: flex; gap: 6px; margin-right: 14px; }
+.shero__dots button { position: relative; width: 36px; height: 24px; padding: 0; border: 0; background: none; }
+.shero__dots button::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: rgba(255, 255, 255, 0.32); transition: background 0.3s; }
+.shero__dots button:hover::before { background: rgba(255, 255, 255, 0.6); }
+.shero__fill { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--gold-soft); width: 0; animation: shero-fill 6.5s linear forwards; }
+.shero__fill.is-static { width: 100%; animation: none; }
+@keyframes shero-fill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .shero__fill { animation: none; width: 100%; } }
 @media (max-width: 600px) {
   .shero { padding-bottom: 150px; }
   .shero__dots { margin-right: 0; width: 100%; }

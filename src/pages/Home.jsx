@@ -48,7 +48,7 @@ function Hero() {
         <div className="shero__cap" aria-live="polite"><b>0{i + 1}</b> / 0{slides.length} <span>{slides[i].label}</span></div>
         <div className="shero__btns">
           <div className="shero__dots">
-            {slides.map((s, n) => <button key={s.label} onClick={() => setI(n)} aria-label={`Diapositive ${n + 1} : ${s.label}`} aria-current={n === i} className={n === i ? 'on' : ''} />)}
+            {slides.map((s, n) => <button key={s.label} onClick={() => setI(n)} aria-label={`Diapositive ${n + 1} : ${s.label}`} aria-current={n === i} className={n === i ? 'on' : ''}>{n === i && <i key={`${i}-${playing}`} className={`shero__fill ${playing ? '' : 'is-static'}`} />}</button>)}
           </div>
           <button onClick={() => go(-1)} aria-label="Diapositive précédente"><Left /></button>
           <button onClick={() => setPlaying(!playing)} aria-label={playing ? 'Mettre en pause' : 'Lecture automatique'}>{playing ? <Pause /> : <Play />}</button>
