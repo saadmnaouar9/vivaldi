@@ -2,22 +2,14 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { school, photos } from '../data/school'
 import ContactForm from '../components/ContactForm'
-import { Reveal, SplitText, Stagger, Item, Photo, ease } from '../components/Motion'
-import { Pin, Phone, Mail, Instagram, Clock, Calendar, Arrow, Rings, Book } from '../components/Icons'
+import { Reveal, SplitText, Photo, ease } from '../components/Motion'
+import { Pin, Arrow, Rings, Book } from '../components/Icons'
 import Seo from '../components/Seo'
 
 export default function Contact() {
-  const { contact, instagram } = school
+  const { contact } = school
   const q = contact.address ? encodeURIComponent(contact.address) : null
   const mapLink = q && `https://www.google.com/maps/search/?api=1&query=${q}`
-  const cards = [
-    contact.address && { icon: Pin, t: 'Adresse', v: contact.address, href: mapLink, ext: true },
-    contact.phone && { icon: Phone, t: 'Téléphone', v: contact.phone, href: `tel:${contact.phone.replace(/\s/g, '')}` },
-    contact.email && { icon: Mail, t: 'E-mail', v: contact.email, href: `mailto:${contact.email}` },
-    { icon: Instagram, t: 'Instagram', v: instagram.handle, href: instagram.url, ext: true },
-    contact.hours && { icon: Clock, t: 'Horaires', v: contact.hours },
-    { icon: Calendar, t: 'Prendre rendez-vous', v: 'Planifiez une visite', href: '#formulaire' },
-  ].filter(Boolean)
   return (
     <>
       <Seo title="Contact" description="Contactez l’administration du Groupe Scolaire Galilée – Vivaldi – Jean Mermoz." />
@@ -37,24 +29,6 @@ export default function Contact() {
           <motion.span className="cth__rule" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.8, duration: 1, ease }} />
         </div>
       </section>
-
-      <div className="wrap">
-        <Stagger className="ctc" gap={0.08}>
-          {cards.map((c) => {
-            const El = c.href ? 'a' : 'div'
-            const props = c.href ? { href: c.href, ...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}) } : {}
-            return (
-              <Item key={c.t} className="ctc__cell">
-                <El className="ctc__card" {...props}>
-                  <c.icon className="ctc__ic" />
-                  <span className="ctc__tx"><small>{c.t}</small><b>{c.v}</b></span>
-                  {c.href && <Arrow className="ctc__go" />}
-                </El>
-              </Item>
-            )
-          })}
-        </Stagger>
-      </div>
 
       <section className="section" id="formulaire">
         <div className="wrap cform__grid">
