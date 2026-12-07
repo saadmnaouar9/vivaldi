@@ -35,3 +35,6 @@ export function Rings({ className, draw }) {
 export const Pause = I(<path d="M8 5v14M16 5v14" />)
 export const Play = I(<path d="M7 4.5l12 7.5-12 7.5z" />)
 export const Pen = I(<path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1zM14 7l3 3" />)
+export const Clock = I(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.2 2" /></>)
+export const Calendar = I(<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></>)
+export const Send = I(<path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" />)
