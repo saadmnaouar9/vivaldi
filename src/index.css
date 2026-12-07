@@ -120,6 +120,7 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .mobile .m-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 8px; }
 .mobile .m-sub a { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); font-size: 14px; }
 .mobile .m-foot { margin-top: auto; padding-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.mobile .m-foot .btn { justify-content: space-between; }
 .header.menu-open { background: transparent; box-shadow: none; }
 .header.menu-open .brand__txt b { color: #fff; }
 
