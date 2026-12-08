@@ -469,17 +469,17 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 }
 
 /* Logos: crest on light header, white-lettered logo on dark backgrounds */
-.brand__light { display: none; height: 62px; width: auto; background: none; border-radius: 0; }
+.brand__light { display: none; height: 74px; width: auto; background: none; border-radius: 0; }
 .header.lt .brand__light { display: block; }
 .header.lt .brand__dark, .header.lt .brand__txt { display: none; }
-.header.lt.is-scrolled .brand__light { height: 54px; }
+.header.lt.is-scrolled .brand__light { height: 62px; }
 .footer__logo { background: none; border-radius: 0; padding: 0; }
-.footer__logo img { width: 220px; }
-.loader__in img { width: 240px; background: none; border-radius: 0; padding: 0; }
-.brand img.brand__light { height: 62px; width: auto; background: none; border-radius: 0; }
-.is-scrolled .brand img.brand__light, .header.lt.is-scrolled .brand img.brand__light { height: 54px; }
-.brand img.brand__dark { height: 62px; width: auto; background: none; border-radius: 0; }
-.is-scrolled .brand img.brand__dark { height: 54px; }
+.footer__logo img { width: 150px; }
+.loader__in img { width: 200px; background: none; border-radius: 0; padding: 0; }
+.brand img.brand__light { height: 74px; width: auto; background: none; border-radius: 0; }
+.is-scrolled .brand img.brand__light, .header.lt.is-scrolled .brand img.brand__light { height: 62px; }
+.brand img.brand__dark { height: 74px; width: auto; background: none; border-radius: 0; }
+.is-scrolled .brand img.brand__dark { height: 62px; }
 
 /* Why v2 */
 .why2 { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(40px, 7vw, 110px); align-items: start; }

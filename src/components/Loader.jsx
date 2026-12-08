@@ -18,7 +18,7 @@ export default function Loader() {
       {show && (
         <motion.div className="loader" role="status" aria-label="Chargement" exit={{ y: '-100%' }} transition={{ duration: 0.9, ease }}>
           <div className="loader__in">
-            <motion.img src="/images/logo-light.png" alt="Logo Groupe Scolaire Vivaldi" width="240" height="154" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease }} />
+            <motion.img src="/images/logo-light.png" alt="Logo Groupe Scolaire Vivaldi" width="200" height="200" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease }} />
             <div className="loader__bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: 'easeInOut' }} /></div>
           </div>
         </motion.div>

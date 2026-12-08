@@ -43,8 +43,8 @@ export default function Header() {
       <header className={`header ${scrolled || open ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'menu-open' : ''} ${darkHero ? 'on-dark' : ''} ${darkHero || open ? 'lt' : ''}`}>
         <div className="header__in">
           <Link to="/" className="brand" aria-label="Groupe Scolaire Galilée – Vivaldi – Jean Mermoz, accueil">
-            <img className="brand__dark" src="/images/logo-color.png" alt="" width="94" height="60" />
-            <img className="brand__light" src="/images/logo-light.png" alt="" width="94" height="60" />
+            <img className="brand__dark" src="/images/logo-color.png" alt="" width="66" height="66" />
+            <img className="brand__light" src="/images/logo-light.png" alt="" width="66" height="66" />
             
           </Link>
           <nav className="nav" aria-label="Navigation principale">

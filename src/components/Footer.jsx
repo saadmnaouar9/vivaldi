@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer__grid">
           <div>
-            <Link to="/" className="footer__logo" aria-label="Accueil"><img src="/images/logo-light.png" alt="Logo Groupe Scolaire Vivaldi" width="220" height="141" loading="lazy" /></Link>
+            <Link to="/" className="footer__logo" aria-label="Accueil"><img src="/images/logo-light.png" alt="Logo Groupe Scolaire Vivaldi" width="160" height="160" loading="lazy" /></Link>
             <p>{school.name}. {school.tagline} : un lieu où se rencontrent l’art, la science et la transmission.</p>
             <div className="social">
               <a href={instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${instagram.handle}`}><Instagram /></a>
