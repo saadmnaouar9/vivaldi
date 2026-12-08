@@ -90,6 +90,7 @@ export const photos = {
   lessonSlide: { src: '/images/lesson-slide.jpg', sm: '/images/lesson-slide-sm.jpg', alt: 'Une enseignante présente un cours devant un écran interactif pendant que des élèves lèvent la main', w: 1672, h: 941 },
   digitalSlide: { src: '/images/digital-slide.jpg', sm: '/images/digital-slide-sm.jpg', alt: 'Un enseignant accompagne deux élèves devant un ordinateur portable, pendant que d’autres travaillent sur tablette', w: 1672, h: 941 },
   approach: { src: '/images/approach.jpg', sm: '/images/approach-sm.jpg', alt: 'Une enseignante souriante accompagne une élève qui écrit, dans une salle de classe lumineuse', w: 1672, h: 941 },
+  formSide: { src: '/images/form-side.jpg', sm: '/images/form-side-sm.jpg', alt: 'Une enseignante souriante aide un jeune garçon qui écrit dans son cahier', w: 1254, h: 1254 },
   campusNew: { src: '/images/campus-new.jpg', sm: '/images/campus-new-sm.jpg', alt: 'Des élèves et une enseignante marchent vers l’entrée lumineuse du bâtiment de l’école', w: 1672, h: 941 },
   events: { src: '/images/events.jpg', sm: '/images/events-sm.jpg', alt: 'Des élèves et une enseignante en fête à l’école : jeux d’adresse, ballons et stands colorés', w: 1672, h: 941 },
   sport: { src: '/images/sport.jpg', sm: '/images/sport-sm.jpg', alt: 'Des élèves jouent au football sur un terrain, encouragés par leur professeur de sport', w: 1672, h: 941 },
