@@ -2,7 +2,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { cycles, photos } from '../data/school'
 import PageHero from '../components/PageHero'
 import { motion } from 'framer-motion'
-import { Reveal, Stagger, Item, SplitText, ease } from '../components/Motion'
+import { Reveal, Stagger, SplitText, ease } from '../components/Motion'
 import { Arrow, Arc, Info, Heart, Book, Users, Atom } from '../components/Icons'
 import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
@@ -68,14 +68,14 @@ export function CyclePage() {
           </div>
           <div className="cyi__r">
             <Reveal><div className="cyi__lab">Ce que nous construisons ensemble</div></Reveal>
-            <Stagger as="ol" className="cyi__list" gap={0.12}>
+            <ol className="cyi__list">
               {c.points.map((p, i) => (
-                <Item as="li" key={p} className="cyi__it">
+                <motion.li key={p} className="cyi__it" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.8, delay: i * 0.08, ease }}>
                   <span className="cyi__n">0{i + 1}</span>
                   <p>{p}</p>
-                </Item>
+                </motion.li>
               ))}
-            </Stagger>
+            </ol>
             <Reveal delay={0.1}>
               <div className="notice cyi__note"><Info /><span>Pour connaître les modalités d’accueil, les horaires et les programmes de ce cycle, <Link to="/contact">contactez l’administration</Link>.</span></div>
             </Reveal>
