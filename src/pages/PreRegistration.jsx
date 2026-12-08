@@ -46,9 +46,12 @@ export default function PreRegistration() {
         <div className="wrap">
           <motion.div className="pf" initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 1, ease }}>
             <aside className="pf__side">
-              <Users className="pf__sic" />
-              <p>Un accompagnement personnalisé pour chaque enfant</p>
-              <Arc className="pf__arc" />
+              <div className="pf__ph"><img src={photos.teacher.src} alt={photos.teacher.alt} width={photos.teacher.w} height={photos.teacher.h} loading="lazy" decoding="async" /></div>
+              <div className="pf__cap">
+                <span className="pf__ring"><Users /></span>
+                <p>Un accompagnement <em>personnalisé</em> pour chaque enfant</p>
+                <span className="pf__rule" aria-hidden="true" />
+              </div>
             </aside>
             <PreregForm />
           </motion.div>
