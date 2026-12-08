@@ -83,7 +83,7 @@ export default function About() {
               <Reveal delay={0.2}><Link to="/cycles" className="btn">Découvrir nos cycles <Arrow /></Link></Reveal>
             </div>
           </div>
-          <Photo className="appr__ph" photo={photos.classroom} sizes="(max-width: 1240px) 100vw, 1240px" imgStyle={{ objectPosition: '50% 40%' }} />
+          <Photo className="appr__ph" photo={photos.approach} sizes="(max-width: 1240px) 100vw, 1240px" imgStyle={{ objectPosition: '50% 35%' }} />
           <Stagger as="ul" className="appr__list">
             {approach.map((x, i) => (
               <Item as="li" key={x.t} className="appr__it">
