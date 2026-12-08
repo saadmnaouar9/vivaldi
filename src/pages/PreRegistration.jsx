@@ -56,28 +56,38 @@ export default function PreRegistration() {
       </section>
 
       <section className="pw section">
-        <div className="wrap pw__grid">
-          <div>
-            <Reveal><h2 className="pw__t"><span aria-hidden="true" />Pourquoi choisir Vivaldi ?</h2></Reveal>
-            <Stagger as="ul" className="pw__cards" gap={0.12}>
-              {why.map(({ icon: Ic, t, d }) => (
-                <Item as="li" key={t} className="pw__card"><Ic /><strong>{t}</strong><span>{d}</span></Item>
-              ))}
-            </Stagger>
+        <div className="wrap">
+          <div className="pw__head">
+            <Reveal><div className="eyebrow">Notre engagement</div></Reveal>
+            <SplitText as="h2" inView className="h-lg" text="Pourquoi choisir Vivaldi ?" gold={['Vivaldi', '?']} />
           </div>
-          <div className="adm">
-            <Reveal><h2 className="adm__t">Le processus d’admission</h2></Reveal>
-            <Stagger as="ol" className="adm__list" gap={0.15}>
+          <Stagger as="ul" className="pw__cols" gap={0.14}>
+            {why.map(({ icon: Ic, t, d }, i) => (
+              <Item as="li" key={t} className="pw__col">
+                <span className="pw__top" aria-hidden="true"><small>0{i + 1}</small><Ic /></span>
+                <strong>{t}</strong>
+                <span>{d}</span>
+              </Item>
+            ))}
+          </Stagger>
+
+          <Reveal className="adm">
+            <div className="adm__head">
+              <h2 className="adm__t">Le processus d’admission</h2>
+              <p>Trois étapes simples, de la première demande à l’inscription.</p>
+            </div>
+            <motion.ol className="adm__list" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -12% 0px' }} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.25, delayChildren: 0.1 } } }}>
+              <motion.span className="adm__line" aria-hidden="true" variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.6, ease } } }} />
               {process.map(({ icon: Ic, t, d }, i) => (
-                <Item as="li" key={t} className="adm__it">
+                <motion.li key={t} className="adm__it" variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } } }}>
                   <span className="adm__ic"><Ic /></span>
-                  <small>0{i + 1}</small>
+                  <small>Étape 0{i + 1}</small>
                   <strong>{t}</strong>
                   <span>{d}</span>
-                </Item>
+                </motion.li>
               ))}
-            </Stagger>
-          </div>
+            </motion.ol>
+          </Reveal>
         </div>
       </section>
 
