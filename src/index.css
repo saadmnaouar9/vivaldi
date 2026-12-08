@@ -1013,8 +1013,8 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 
 .pfc { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-deep); color: #fff; padding: clamp(56px, 7vw, 96px) 0; }
 .pfc__bg { position: absolute; z-index: -3; left: 0; top: 0; width: 46%; height: 100%; object-fit: cover; opacity: 0.45; -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
-.pfc__arc { right: -2%; bottom: -30%; width: min(36vw, 460px); }
-.pfc__in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-left: min(34%, 420px); }
+.pfc__arc { right: auto; left: 38%; bottom: -30%; width: min(36vw, 460px); }
+.pfc__in { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 28px; padding-left: min(48%, 640px); }
 .pfc__h { color: #fff; font-size: clamp(2rem, 3.6vw, 3rem); margin: 0 0 10px; }
 .pfc p { margin: 0; color: #c4d0de; max-width: 46ch; }
 
