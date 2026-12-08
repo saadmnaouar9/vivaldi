@@ -3,7 +3,7 @@ import { cycles, photos } from '../data/school'
 import PageHero from '../components/PageHero'
 import { motion } from 'framer-motion'
 import { Reveal, Stagger, Item, SplitText, ease } from '../components/Motion'
-import { Arrow, Check, Chevron, Info, Heart, Book, Users, Atom } from '../components/Icons'
+import { Arrow, Arc, Info, Heart, Book, Users, Atom } from '../components/Icons'
 import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
@@ -30,84 +30,85 @@ export default function Cycles() {
 
 
 
-function CycleBackdrop({ photo, pos, num, total }) {
-  return (
-    <motion.div className="chero__img" initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }} transition={{ duration: 1.3, ease }}>
-      <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} fetchpriority="high" style={{ objectPosition: pos }} />
-      <div className="chero__badge"><b>{num}</b><span>/ 0{total}<i>Cycle</i></span></div>
-    </motion.div>
-  )
-}
-
 export function CyclePage() {
   const { slug } = useParams()
   const idx = cycles.findIndex((x) => x.slug === slug)
   const c = cycles[idx]
   if (!c) return <Navigate to="/cycles" replace />
   const photo = imageFor[c.slug]
-  const others = cycles.filter((x) => x.slug !== c.slug)
   const num = `0${idx + 1}`
   return (
     <>
       <Seo title={c.name} description={`${c.name} au Groupe Scolaire Galilée – Vivaldi – Jean Mermoz : ${c.short}`} />
-      <section className="chero">
-        <div className="chero__txt">
+
+      <section className="prh prh--cy">
+        <motion.img className="prh__ph" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} fetchPriority="high" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease }} />
+        <Arc className="prh__arc prh__arc--a" />
+        <Arc className="prh__arc prh__arc--b" />
+        <div className="wrap prh__in">
           <nav className="crumbs" aria-label="Fil d’Ariane">
             <Link to="/">Accueil</Link><span>/ <Link to="/cycles">Nos cycles</Link></span><span>/ <span aria-current="page">{c.name}</span></span>
           </nav>
-          <motion.div className="eyebrow" initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}>{c.ages}</motion.div>
-          <SplitText text={c.name} className="chero__t" delay={0.25} />
-          <motion.p className="lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.9, ease }}>{c.short}</motion.p>
-          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.9, ease }}>
+          <motion.div className="eyebrow cyh__eb" initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}>{num} / 0{cycles.length} · {c.ages}</motion.div>
+          <SplitText text={c.name} className="h-xl prh__h" delay={0.25} />
+          <motion.p className="prh__lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.9, ease }}>{c.short}</motion.p>
+          <motion.div className="cyh__ctas" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.9, ease }}>
             <Link to="/pre-inscription" className="btn btn--gold">Pré-inscription <Arrow /></Link>
             <Link to="/contact" className="btn btn--ghost-light">Poser une question</Link>
           </motion.div>
         </div>
-        <CycleBackdrop photo={photo} pos='50% 45%' num={num} total={cycles.length} />
+        <span className="prh__wave" aria-hidden="true" />
       </section>
 
-      <section className="section">
-        <div className="wrap cstate">
-          <Reveal><div className="eyebrow" style={{ justifyContent: 'center' }}>Le cycle {c.name}</div></Reveal>
-          <SplitText as="h2" inView className="cstate__t" text={c.intro} />
-        </div>
-      </section>
-
-      <section className="section section--cream" style={{ paddingTop: 'clamp(64px, 8vw, 110px)' }}>
-        <div className="wrap">
-          <div className="section-head section-head--row">
-            <div>
-              <Reveal><div className="eyebrow">En bref</div></Reveal>
-              <SplitText as="h2" inView className="h-lg" text="Ce que nous construisons ensemble." gold={['ensemble.']} />
-            </div>
+      <section className="section cyi">
+        <div className="wrap cyi__grid">
+          <div className="cyi__l">
+            <Reveal><div className="eyebrow">Le cycle {c.name}</div></Reveal>
+            <SplitText as="h2" inView className="cyi__t" text={c.intro} />
           </div>
-          <Stagger className="kgrid" gap={0.1}>
-            {c.points.map((p, i) => (
-              <Item className="kcard" key={p}>
-                <span className="kcard__n">0{i + 1}</span>
-                <p>{p}</p>
-                <span className="kcard__ck"><Check /></span>
-              </Item>
-            ))}
-          </Stagger>
-          <Reveal style={{ marginTop: 28 }}>
-            <div className="notice"><Info /><span>Pour connaître les modalités d’accueil, les horaires et les programmes de ce cycle, <Link to="/contact">contactez l’administration</Link>.</span></div>
-          </Reveal>
+          <div className="cyi__r">
+            <Reveal><div className="cyi__lab">Ce que nous construisons ensemble</div></Reveal>
+            <Stagger as="ol" className="cyi__list" gap={0.12}>
+              {c.points.map((p, i) => (
+                <Item as="li" key={p} className="cyi__it">
+                  <span className="cyi__n">0{i + 1}</span>
+                  <p>{p}</p>
+                </Item>
+              ))}
+            </Stagger>
+            <Reveal delay={0.1}>
+              <div className="notice cyi__note"><Info /><span>Pour connaître les modalités d’accueil, les horaires et les programmes de ce cycle, <Link to="/contact">contactez l’administration</Link>.</span></div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--cream cyp">
         <div className="wrap">
-          <div className="section-head section-head--row">
+          <div className="cyp__head">
             <div>
-              <Reveal><div className="eyebrow">Poursuivre</div></Reveal>
-              <SplitText as="h2" inView className="h-lg" text="Découvrir les autres cycles." gold={['autres']} />
+              <Reveal><div className="eyebrow">Le parcours</div></Reveal>
+              <SplitText as="h2" inView className="h-lg" text="De l’éveil à l’avenir, une seule continuité." gold={['continuité.']} />
             </div>
             <Reveal><Link to="/cycles" className="link-arrow">Tous les cycles <Arrow /></Link></Reveal>
           </div>
-          <Stagger className="tiles">
-            {others.map((o) => <TileCard key={o.slug} to={`/cycles/${o.slug}`} n={`0${cycles.indexOf(o) + 1}`} t={o.name} tag={o.ages} d={o.short} icon={cycleIcon[o.slug]} photo={imageFor[o.slug]} pos='50% 45%' />)}
-          </Stagger>
+          <motion.ol className="cyp__list" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -12% 0px' }} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.18, delayChildren: 0.1 } } }}>
+            <motion.span className="cyp__line" aria-hidden="true" variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.6, ease } } }} />
+            {cycles.map((o, i) => {
+              const Ic = cycleIcon[o.slug]
+              const cur = o.slug === c.slug
+              return (
+                <motion.li key={o.slug} className={`cyp__it ${cur ? 'is-cur' : ''}`} variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } } }}>
+                  <Link to={`/cycles/${o.slug}`} aria-current={cur ? 'page' : undefined}>
+                    <span className="cyp__ic"><Ic /></span>
+                    <small>0{i + 1}{cur ? ' · Vous êtes ici' : ''}</small>
+                    <strong>{o.name}</strong>
+                    <span className="cyp__d">{o.ages}</span>
+                  </Link>
+                </motion.li>
+              )
+            })}
+          </motion.ol>
         </div>
       </section>
       <CtaBand />

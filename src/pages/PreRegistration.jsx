@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { photos } from '../data/school'
 import PreregForm from '../components/PreregForm'
 import { Reveal, SplitText, Stagger, Item, ease } from '../components/Motion'
-import { Arrow, Users, Cap, Heart, Bulb, Pen, Doc, Check } from '../components/Icons'
+import { Arrow, Arc, Users, Cap, Heart, Bulb, Pen, Doc, Check } from '../components/Icons'
 import Seo from '../components/Seo'
 
 const why = [
@@ -16,10 +16,6 @@ const process = [
   { icon: Doc, t: 'Recevoir une réponse', d: 'L’administration vous recontacte pour échanger sur votre projet.' },
   { icon: Check, t: 'Finaliser l’inscription', d: 'Nous organisons une visite et finalisons le dossier ensemble.' },
 ]
-
-const Arc = ({ className }) => (
-  <svg className={className} viewBox="0 0 400 400" fill="none" aria-hidden="true"><path d="M-20 360C60 120 220 20 420 40" stroke="currentColor" strokeWidth="1.5" pathLength="1" /></svg>
-)
 
 export default function PreRegistration() {
   const p = photos.approach
