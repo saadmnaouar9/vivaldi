@@ -87,7 +87,7 @@ function Intro() {
   )
 }
 
-const cycleImg = { maternelle: photos.maternelle, primaire: photos.lesson, college: photos.collab, lycee: photos.digital }
+const cycleImg = { maternelle: photos.maternelle, primaire: photos.primaire, college: photos.college, lycee: photos.digital }
 function Programs() {
   const [active, setActive] = useState(0)
   return (

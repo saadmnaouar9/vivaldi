@@ -8,7 +8,7 @@ import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
 
-const imageFor = { maternelle: photos.maternelle, primaire: photos.lesson, college: photos.collab, lycee: photos.digital }
+const imageFor = { maternelle: photos.maternelle, primaire: photos.primaire, college: photos.college, lycee: photos.digital }
 const cycleIcon = { maternelle: Heart, primaire: Book, college: Users, lycee: Atom }
 
 export default function Cycles() {

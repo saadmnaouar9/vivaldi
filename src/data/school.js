@@ -92,6 +92,8 @@ export const photos = {
   approach: { src: '/images/approach.jpg', sm: '/images/approach-sm.jpg', alt: 'Une enseignante souriante accompagne une élève qui écrit, dans une salle de classe lumineuse', w: 1672, h: 941 },
   formSide: { src: '/images/form-side.jpg', sm: '/images/form-side-sm.jpg', alt: 'Une enseignante souriante aide un jeune garçon qui écrit dans son cahier', w: 1254, h: 1254 },
   maternelle: { src: '/images/maternelle.jpg', sm: '/images/maternelle-sm.jpg', alt: 'Une enseignante et de jeunes enfants jouent avec des blocs de bois dans une salle de maternelle lumineuse', w: 1672, h: 941 },
+  primaire: { src: '/images/primaire.jpg', sm: '/images/primaire-sm.jpg', alt: 'Une enseignante accompagne un élève pendant que d’autres travaillent avec des livres et du matériel de manipulation', w: 1672, h: 941 },
+  college: { src: '/images/college.jpg', sm: '/images/college-sm.jpg', alt: 'Des collégiens en blouse de protection réalisent une expérience de chimie avec leur enseignante', w: 1672, h: 941 },
   campusNew: { src: '/images/campus-new.jpg', sm: '/images/campus-new-sm.jpg', alt: 'Des élèves et une enseignante marchent vers l’entrée lumineuse du bâtiment de l’école', w: 1672, h: 941 },
   events: { src: '/images/events.jpg', sm: '/images/events-sm.jpg', alt: 'Des élèves et une enseignante en fête à l’école : jeux d’adresse, ballons et stands colorés', w: 1672, h: 941 },
   sport: { src: '/images/sport.jpg', sm: '/images/sport-sm.jpg', alt: 'Des élèves jouent au football sur un terrain, encouragés par leur professeur de sport', w: 1672, h: 941 },
