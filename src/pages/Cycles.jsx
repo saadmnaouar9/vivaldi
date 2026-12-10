@@ -3,7 +3,7 @@ import { cycles, photos } from '../data/school'
 import PageHero from '../components/PageHero'
 import { motion } from 'framer-motion'
 import { Reveal, Stagger, SplitText, ease } from '../components/Motion'
-import { Arrow, Arc, Info, Heart, Book, Users, Atom } from '../components/Icons'
+import { Arrow, Arc, Heart, Book, Users, Atom } from '../components/Icons'
 import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
@@ -77,7 +77,13 @@ export function CyclePage() {
               ))}
             </ol>
             <Reveal delay={0.1}>
-              <div className="notice cyi__note"><Info /><span>Pour connaître les modalités d’accueil, les horaires et les programmes de ce cycle, <Link to="/contact">contactez l’administration</Link>.</span></div>
+              <div className="cyi__note">
+                <div>
+                  <strong>Modalités d’accueil, horaires et programmes</strong>
+                  <p>Les informations pratiques de ce cycle vous sont communiquées par l’administration.</p>
+                </div>
+                <Link to="/contact" className="link-arrow">Contacter l’administration <Arrow /></Link>
+              </div>
             </Reveal>
           </div>
         </div>
