@@ -6,10 +6,10 @@ import Lightbox from './Lightbox'
 
 const items = [
   { ...photos.lesson, caption: 'En classe', cls: 'g-a', pos: '50% 50%' },
-  { ...photos.arts, caption: 'Univers artistique et musical', cls: 'g-b', pos: '50% 50%' },
-  { ...photos.collab, caption: 'Travail en groupe', cls: 'g-c', pos: '50% 50%' },
-  { ...photos.teacher, caption: 'Accompagnement des élèves', cls: 'g-d', pos: '50% 36%' },
-  { ...photos.digital, caption: 'Outils numériques', cls: 'g-e', pos: '50% 50%' },
+  { ...photos.artsGallery, caption: 'Univers artistique et musical', cls: 'g-b', pos: '50% 50%' },
+  { ...photos.collabGallery, caption: 'Travail en groupe', cls: 'g-c', pos: '50% 50%' },
+  { ...photos.teacherGallery, caption: 'Accompagnement des élèves', cls: 'g-d', pos: '50% 30%' },
+  { ...photos.digitalGallery, caption: 'Outils numériques', cls: 'g-e', pos: '50% 50%' },
 ]
 export default function Gallery() {
   const [i, setI] = useState(null)

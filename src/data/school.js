@@ -95,6 +95,10 @@ export const photos = {
   primaire: { src: '/images/primaire.jpg', sm: '/images/primaire-sm.jpg', alt: 'Une enseignante accompagne un élève pendant que d’autres travaillent avec des livres et du matériel de manipulation', w: 1672, h: 941 },
   college: { src: '/images/college.jpg', sm: '/images/college-sm.jpg', alt: 'Des collégiens en blouse de protection réalisent une expérience de chimie avec leur enseignante', w: 1672, h: 941 },
   lycee: { src: '/images/lycee.jpg', sm: '/images/lycee-sm.jpg', alt: 'Une enseignante échange avec des lycéens autour d’un ordinateur dans une salle lumineuse', w: 1672, h: 941 },
+  artsGallery: { src: '/images/arts-gallery.jpg', sm: '/images/arts-gallery-sm.jpg', alt: 'Des élèves peignent, jouent de la guitare, du violon et du piano dans un atelier artistique lumineux', w: 1672, h: 941 },
+  collabGallery: { src: '/images/collab-gallery.jpg', sm: '/images/collab-gallery-sm.jpg', alt: 'Des lycéens échangent et travaillent ensemble autour d’une table avec un ordinateur', w: 1672, h: 941 },
+  teacherGallery: { src: '/images/teacher-gallery.jpg', sm: '/images/teacher-gallery-sm.jpg', alt: 'Une enseignante souriante accompagne un élève qui écrit dans son cahier', w: 1672, h: 941 },
+  digitalGallery: { src: '/images/digital-gallery.jpg', sm: '/images/digital-gallery-sm.jpg', alt: 'Des lycéens travaillent sur un ordinateur et une tablette avec leur enseignante', w: 1671, h: 941 },
   campusNew: { src: '/images/campus-new.jpg', sm: '/images/campus-new-sm.jpg', alt: 'Des élèves et une enseignante marchent vers l’entrée lumineuse du bâtiment de l’école', w: 1672, h: 941 },
   events: { src: '/images/events.jpg', sm: '/images/events-sm.jpg', alt: 'Des élèves et une enseignante en fête à l’école : jeux d’adresse, ballons et stands colorés', w: 1672, h: 941 },
   sport: { src: '/images/sport.jpg', sm: '/images/sport-sm.jpg', alt: 'Des élèves jouent au football sur un terrain, encouragés par leur professeur de sport', w: 1672, h: 941 },
@@ -102,7 +106,7 @@ export const photos = {
   artsLife: { src: '/images/arts-life.jpg', sm: '/images/arts-life-sm.jpg', alt: 'Un atelier de musique et de peinture : piano, tambourin, guitare et chevalet, avec leur enseignante', w: 1672, h: 941 },
   collabLife: { src: '/images/collab-life.jpg', sm: '/images/collab-life-sm.jpg', alt: 'Des élèves construisent ensemble des maquettes en carton autour d’une grande table, guidés par leur enseignante', w: 1672, h: 941 },
   campus: { src: '/images/campus.jpg', sm: '/images/campus-sm.jpg', alt: 'Des élèves en uniforme marchent avec une enseignante devant le bâtiment de l’école', w: 792, h: 990 },
-  lesson: { src: '/images/lesson.jpg', sm: '/images/lesson-sm.jpg', alt: 'Une élève lève la main pendant un cours, sous le regard de l’enseignante', w: 1264, h: 848 },
+  lesson: { src: '/images/lesson-new.jpg', sm: '/images/lesson-new-sm.jpg', alt: 'Des lycéens suivent un cours, certains lèvent la main, face à leur enseignante souriante', w: 1672, h: 941 },
 }
 
 export const nav = [
