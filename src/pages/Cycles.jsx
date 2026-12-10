@@ -2,13 +2,14 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { cycles, photos } from '../data/school'
 import PageHero from '../components/PageHero'
 import { motion } from 'framer-motion'
-import { Reveal, Stagger, SplitText, ease } from '../components/Motion'
+import { Reveal, Stagger, SplitText, Photo, ease } from '../components/Motion'
 import { Arrow, Arc, Heart, Book, Users, Atom } from '../components/Icons'
 import TileCard from '../components/TileCard'
 import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
 
 const imageFor = { maternelle: photos.maternelle, primaire: photos.primaire, college: photos.college, lycee: photos.lycee }
+const secondFor = { maternelle: photos.artsLife, primaire: photos.formSide, college: photos.collabLife, lycee: photos.digitalLife }
 const cycleIcon = { maternelle: Heart, primaire: Book, college: Users, lycee: Atom }
 
 export default function Cycles() {
@@ -65,6 +66,7 @@ export function CyclePage() {
           <div className="cyi__l">
             <Reveal><div className="eyebrow">Le cycle {c.name}</div></Reveal>
             <SplitText as="h2" inView className="cyi__t" text={c.intro} />
+            <Photo className="cyi__ph" photo={secondFor[c.slug]} sizes="(max-width: 1000px) 100vw, 640px" />
           </div>
           <div className="cyi__r">
             <Reveal><div className="cyi__lab">Ce que nous construisons ensemble</div></Reveal>

@@ -3,7 +3,7 @@ import { school, photos } from '../data/school'
 import TileCard from '../components/TileCard'
 import PageHero from '../components/PageHero'
 import { Reveal, SplitText, Stagger, Item } from '../components/Motion'
-import { Arrow, Palette, Atom, Ball, Spark, Info } from '../components/Icons'
+import { Arrow, Palette, Atom, Ball, Spark } from '../components/Icons'
 import CtaBand from '../components/CtaBand'
 import Seo from '../components/Seo'
 
@@ -24,7 +24,16 @@ export default function Activities() {
             {acts.map((c, i) => <TileCard key={c.t} {...c} n={`0${i + 1}`} />)}
           </Stagger>
           <Reveal style={{ marginTop: 40 }}>
-            <div className="notice"><Info /><span>Le calendrier détaillé et les modalités de chaque activité sont communiqués par l’école. <Link to="/contact">Contactez l’administration</Link> ou suivez-nous sur <a href={school.instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a>.</span></div>
+            <div className="anote">
+              <div className="anote__tx">
+                <strong>Calendrier et modalités</strong>
+                <p>Le calendrier détaillé et les modalités de chaque activité sont communiqués par l’école.</p>
+              </div>
+              <div className="anote__links">
+                <Link to="/contact" className="link-arrow">Contacter l’administration <Arrow /></Link>
+                <a href={school.instagram.url} target="_blank" rel="noopener noreferrer" className="link-arrow">Suivre sur Instagram <Arrow /></a>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

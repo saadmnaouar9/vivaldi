@@ -1092,3 +1092,10 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 @media (max-width: 760px) {
   .prh::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(14, 35, 56, 0.66); pointer-events: none; }
 }
+
+.anote { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding: 28px 0 28px 24px; border-left: 2px solid var(--gold); }
+.anote__tx strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; color: var(--navy); }
+.anote__tx p { margin: 6px 0 0; color: var(--muted); max-width: 54ch; }
+.anote__links { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+
+.cyi__ph { aspect-ratio: 4 / 3; margin-top: clamp(28px, 3.5vw, 44px); }
