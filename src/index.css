@@ -276,9 +276,10 @@ em.gold, .gold { font-style: italic; color: var(--gold); font-weight: 400; }
 .footer p { max-width: 36ch; }
 .footer__pending { padding: 14px 16px; border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: 12px; font-size: 14px; }
 .social { display: flex; gap: 10px; margin-top: 22px; }
-.social a { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); display: grid; place-items: center; transition: background 0.3s, border-color 0.3s; }
+.social a, .social .is-off { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); display: grid; place-items: center; transition: background 0.3s, border-color 0.3s; }
 .social a:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
 .social svg { width: 19px; height: 19px; }
+.social .is-off { cursor: default; color: inherit; }
 .footer__bar { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; }
 .ci { display: flex; gap: 12px; align-items: flex-start; }
 .ci svg { width: 18px; height: 18px; color: var(--gold-soft); margin-top: 4px; flex-shrink: 0; }
