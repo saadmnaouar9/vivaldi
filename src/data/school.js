@@ -12,6 +12,7 @@ export const school = {
   tagline: 'Entre inspiration, savoir et créativité',
   pillars: ['Art', 'Science', 'Transmission'],
   website: 'https://vivaldi-galilee-jm.com/',
+  facebook: { url: null }, // TODO: official Facebook page URL (enables the Facebook button)
   instagram: {
     url: 'https://www.instagram.com/galileevivaldijm/',
     handle: '@galileevivaldijm',
@@ -25,6 +26,7 @@ export const school = {
     phone: null, // e.g. '+33 4 00 00 00 00'
     email: null, // enables the contact & pre-registration forms (mailto)
     hours: null,
+    whatsapp: null, // digits only with country code, e.g. '212600000000' (enables the WhatsApp button)
   },
 }
 

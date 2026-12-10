@@ -46,3 +46,5 @@ export const Doc = I(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M1
 export const Arc = ({ className }) => (
   <svg className={className} viewBox="0 0 400 400" fill="none" aria-hidden="true"><path d="M-20 360C60 120 220 20 420 40" stroke="currentColor" strokeWidth="1.5" pathLength="1" /></svg>
 )
+export const WhatsApp = I(<><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1l-4.5 1z" /><path d="M9 8.5c.2 3 2.7 5.6 5.8 6.2l1.2-1.4-2-1-.9.7a4 4 0 01-1.9-1.9l.7-.9-1-2L9 8.5z" /></>)
+export const Facebook = I(<path d="M14 8.5h2.5V5H14a3.5 3.5 0 00-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V8.8c0-.2.1-.3.3-.3z" />)

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { school, cycles, nav } from '../data/school'
-import { Instagram, Pin, Phone, Mail } from './Icons'
+import { Instagram, Pin, Phone, Mail, WhatsApp, Facebook } from './Icons'
 
 export default function Footer() {
-  const { contact, instagram } = school
+  const { contact, instagram, facebook } = school
   const hasContact = contact.address || contact.phone || contact.email
   return (
     <footer className="footer">
@@ -14,6 +14,9 @@ export default function Footer() {
             <p>{school.name}. {school.tagline} : un lieu où se rencontrent l’art, la science et la transmission.</p>
             <div className="social">
               <a href={instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${instagram.handle}`}><Instagram /></a>
+              {facebook?.url && <a href={facebook.url} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook /></a>}
+              {contact.whatsapp && <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsApp /></a>}
+              {contact.email && <a href={`mailto:${contact.email}`} aria-label={`E-mail ${contact.email}`}><Mail /></a>}
             </div>
           </div>
           <div>
